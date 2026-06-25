@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>情景对话练习：学习与工作</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+        
+        /* 嵌入的 HTML 输入框样式 */
+        input.blank {
+            font-size: 18px;
+            font-family: "KaiTi", "Microsoft YaHei", serif;
+            color: #cc3333;
+            border: none;
+            border-bottom: 2px solid #cc3333;
+            background: transparent;
+            text-align: center;
+            height: 30px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input.blank:focus {
+            border-bottom: 2px solid #4CAF50;
+            background-color: #f1f8e9;
+        }
+        input.blank::placeholder { color: #ffb3b3; font-size: 16px; }
+
+        /* 场景按钮样式 */
+        .btn-scene {
+            padding: 8px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #FF9800;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+        .btn-scene:hover {
+            background: #F57C00;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        .btn-scene:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<svg width="800" height="750" viewBox="0 0 800 750" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <style>
+            .bg { fill: #ffffff; rx: 15px; filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.1)); }
+            .title { font-size: 26px; font-weight: bold; fill: #333; text-anchor: middle; }
+            .subtitle { font-size: 15px; fill: #666; text-anchor: middle; }
+            .avatar { fill: #e0e0e0; stroke: #cc3333; stroke-width: 3px; }
+            .bubble-left { fill: #f8f9fa; stroke: #dcdcdc; stroke-width: 2px; rx: 10px; }
+            .bubble-right { fill: #e6f7ff; stroke: #91d5ff; stroke-width: 2px; rx: 10px; }
+            .scene-card { fill: #fff8e1; stroke: #ffc107; stroke-width: 2px; rx: 12px; transition: fill 0.3s; }
+            .btn-play { cursor: pointer; fill: #4CAF50; transition: 0.2s; }
+            .btn-play:hover { fill: #45a049; transform: scale(1.05); }
+        </style>
+    </defs>
+
+    <!-- 主面板底板 -->
+    <rect class="bg" x="20" y="20" width="760" height="710" />
+    
+    <!-- 标题 -->
+    <text class="title" x="400" y="60">填空对话练习：学习与工作</text>
+    <text class="subtitle" x="400" y="90">抽取场景，根据提示修改红线上的身份与日常活动，点击喇叭🔊听录音。</text>
+
+    <!-- ================= 场景设定区域 ================= -->
+    <rect class="scene-card" x="60" y="110" width="680" height="110" id="scene-rect" />
+    <foreignObject x="70" y="120" width="660" height="90">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="height: 100%; display: flex; flex-direction: column; justify-content: space-around; align-items: center;">
+            <div id="scene-desc" style="font-size: 17px; color: #424242; font-weight: bold; text-align: center; margin: 0; line-height: 1.5;">
+                【原课文场景】李文还在“读大学”，是一名“大学生”。因为是“学医”的，所以“学习”非常忙，“课”很多。
+            </div>
+            <button class="btn-scene" onclick="generateScene()">🎲 随机换一个新身份</button>
+        </div>
+    </foreignObject>
+
+    <!-- ================= 互动对话区域 ================= -->
+    
+    <!-- 第一句 (Speaker A: 王一飞 - 左侧) -->
+    <circle cx="80" cy="300" r="30" class="avatar" />
+    <text x="80" y="345" font-size="14" fill="#333" text-anchor="middle">王一飞</text>
+    <rect class="bubble-left" x="130" y="270" width="550" height="60" />
+    
+    <foreignObject x="150" y="285" width="500" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: center; font-size: 20px; font-family: 'KaiTi', serif;">
+            你还在 <input type="text" id="a1_status" class="blank" style="width: 100px;" placeholder="读大学"> 吗？
+        </div>
+    </foreignObject>
+    <g class="btn-play" onclick="playAudio(1)" transform="translate(695, 285)">
+        <circle cx="15" cy="15" r="18" fill="#e8f5e9" stroke="#4CAF50" stroke-width="2"/>
+        <path d="M10 8 L22 15 L10 22 Z" fill="#4CAF50"/>
+    </g>
+
+    <!-- 第二句 (Speaker B: 李文 - 右侧) -->
+    <circle cx="720" cy="400" r="30" class="avatar" />
+    <text x="720" y="445" font-size="14" fill="#333" text-anchor="middle">李文</text>
+    <rect class="bubble-right" x="120" y="370" width="550" height="60" />
+    
+    <foreignObject x="140" y="385" width="500" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: center; font-size: 20px; font-family: 'KaiTi', serif;">
+            对，我 <input type="text" id="b1_status" class="blank" style="width: 100px;" placeholder="读大学"> 呢，
+            还是 <input type="text" id="b1_identity" class="blank" style="width: 100px;" placeholder="大学生">。
+        </div>
+    </foreignObject>
+    <g class="btn-play" onclick="playAudio(2)" transform="translate(60, 385)">
+        <circle cx="15" cy="15" r="18" fill="#e8f5e9" stroke="#4CAF50" stroke-width="2"/>
+        <path d="M10 8 L22 15 L10 22 Z" fill="#4CAF50"/>
+    </g>
+
+    <!-- 第三句 (Speaker A: 王一飞 - 左侧) -->
+    <circle cx="80" cy="500" r="30" class="avatar" />
+    <text x="80" y="545" font-size="14" fill="#333" text-anchor="middle">王一飞</text>
+    <rect class="bubble-left" x="130" y="470" width="550" height="60" />
+    
+    <foreignObject x="150" y="485" width="500" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: center; font-size: 20px; font-family: 'KaiTi', serif;">
+            你们 <input type="text" id="a2_activity" class="blank" style="width: 80px;" placeholder="学习"> 忙不忙？
+        </div>
+    </foreignObject>
+    <g class="btn-play" onclick="playAudio(3)" transform="translate(695, 485)">
+        <circle cx="15" cy="15" r="18" fill="#e8f5e9" stroke="#4CAF50" stroke-width="2"/>
+        <path d="M10 8 L22 15 L10 22 Z" fill="#4CAF50"/>
+    </g>
+
+    <!-- 第四句 (Speaker B: 李文 - 右侧) -->
+    <circle cx="720" cy="600" r="30" class="avatar" />
+    <text x="720" y="645" font-size="14" fill="#333" text-anchor="middle">李文</text>
+    <rect class="bubble-right" x="120" y="570" width="550" height="60" />
+    
+    <foreignObject x="140" y="585" width="500" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: center; font-size: 20px; font-family: 'KaiTi', serif;">
+            非常忙，我 <input type="text" id="b2_detail" class="blank" style="width: 100px;" placeholder="学医">，
+            我们的 <input type="text" id="b2_noun" class="blank" style="width: 80px;" placeholder="课"> 很多。
+        </div>
+    </foreignObject>
+    <g class="btn-play" onclick="playAudio(4)" transform="translate(60, 585)">
+        <circle cx="15" cy="15" r="18" fill="#e8f5e9" stroke="#4CAF50" stroke-width="2"/>
+        <path d="M10 8 L22 15 L10 22 Z" fill="#4CAF50"/>
+    </g>
+
+    <!-- 交互与语音脚本 -->
+    <script>
+        // 场景题库 (包含不同身份和职业的扩展)
+        const scenes = [
+            "【教师场景】李文还在“工作”，是一名中学“老师”。因为是“教英语”的，所以“工作”非常忙，“学生”很多。",
+            "【程序员场景】李文已经在“上班”了，是一名“程序员”。因为每天要“写代码”，所以“工作”非常忙，“项目”很多。",
+            "【留学生场景】李文还在“学中文”，是一名“留学生”。为了准备HSK考试，“学习”非常忙，“作业”很多。",
+            "【服务员场景】李文在餐厅“打工”，是一名“服务员”。因为负责“点菜端盘子”，所以“工作”非常忙，“客人”很多。",
+            "【原课文场景】李文还在“读大学”，是一名“大学生”。因为是“学医”的，所以“学习”非常忙，“课”很多。"
+        ];
+
+        // 随机抽取场景
+        function generateScene() {
+            const descEl = document.getElementById('scene-desc');
+            let currentText = descEl.innerText;
+            let newText = currentText;
+            
+            // 确保不重复抽到同一个
+            while(newText === currentText) {
+                const randomIndex = Math.floor(Math.random() * scenes.length);
+                newText = scenes[randomIndex];
+            }
+            descEl.innerText = newText;
+
+            // 闪烁动画反馈
+            const sceneCard = document.getElementById('scene-rect');
+            sceneCard.style.fill = "#fff176";
+            setTimeout(() => { sceneCard.style.fill = "#fff8e1"; }, 300);
+
+            // 清空所有输入框让学生重新造句
+            document.querySelectorAll('input.blank').forEach(input => input.value = '');
+        }
+
+        // 获取输入框的值或默认值
+        function getVal(id) {
+            const el = document.getElementById(id);
+            return el.value.trim() !== "" ? el.value : el.placeholder;
+        }
+
+        // Web Speech API 朗读
+        function playAudio(line) {
+            let textToSpeak = "";
+            if (line === 1) {
+                textToSpeak = "你还在" + getVal('a1_status') + "吗？";
+            } else if (line === 2) {
+                textToSpeak = "对，我" + getVal('b1_status') + "呢，还是" + getVal('b1_identity') + "。";
+            } else if (line === 3) {
+                textToSpeak = "你们" + getVal('a2_activity') + "忙不忙？";
+            } else if (line === 4) {
+                textToSpeak = "非常忙，我" + getVal('b2_detail') + "，我们的" + getVal('b2_noun') + "很多。";
+            }
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                let utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'zh-CN'; 
+                utterance.rate = 0.9;     
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("抱歉，您的浏览器不支持语音朗读。");
+            }
+        }
+    </script>
+</svg>
+
+</body>
+</html>
